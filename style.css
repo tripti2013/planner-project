@@ -1,0 +1,421 @@
+
+body {
+    background-color: #f8f5f0;
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+h1 {
+    color: #806B5B;
+    font-size: 36px;
+}
+
+p {
+    color: #77716B;
+    font-size: 18px;
+}
+.app-container {
+    display: flex;
+    flex-direction: row;
+     min-height: 100vh;
+}
+.sidebar {
+    width: 250px;
+    background-color: #ffffff;
+    padding: 20px;
+    min-height: 100vh;
+    border-right: 1px solid #eee8df;
+    display: flex;
+    flex-direction: column;
+}
+.sidebar nav a {
+    display: block;
+    margin-bottom: 12px;
+    text-decoration: none;
+    color: #5c4b40;
+    padding: 10px;
+    border-radius: 8px;
+    transition: 0.3s;
+
+}
+.sidebar nav a:hover {
+   background-color: #E8D1CF;
+    color: #5c4b40;
+}
+.sidebar h2 {
+    font-size: 24px;
+    color: #5c4b40;
+    margin-bottom: 30px;
+    text-align: center;
+}
+.main-content {
+    flex: 1;
+    padding: 30px;
+    background-color: #f8f5f0;
+}
+.main-content h1 {
+    font-size: 32px;
+    color: #5c4b40;
+}
+.main-content p {
+    font-size: 16px;
+    color: #77716b;
+    line-height: 1.6;
+}
+.main-content p {
+    font-size: 16px;
+    color: #77716b;
+    line-height: 1.6;
+}
+.main-content header {
+    margin-bottom: 30px;
+}
+.card {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    margin-top: 20px;
+    flex: 1;
+    min-width: 0;
+    border-top: 3px solid #d8c4a8;
+}
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    
+}
+.card h3 {
+    color: #5c4b40;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+.card p {
+    color: #77716b;
+    font-size: 14px;
+    line-height: 1.5;
+}
+.card:hover {
+    transform: translateY(-5px);
+    transition: 0.3s;
+}
+@media (max-width: 768px) {
+
+    .app-container {
+        flex-direction: column;
+    }
+
+    .card-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: auto;
+        min-height: auto;
+        border-right: none;
+        border-bottom: 1px solid #eee8df;
+    }
+    .sidebar nav {
+         display: flex;
+         flex-wrap: wrap;
+         gap: 8px;
+         justify-content: space-evenly;
+    }
+
+    .sidebar nav a {
+         margin-bottom: 0;
+    }
+    
+
+}
+@media (max-width: 768px) {
+    body {
+        background-color: #F8EBDD;
+    }
+} 
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+.card:nth-child(1):hover {
+    cursor: url("./images/wand-left.png") 110 15, auto;
+}
+
+.card:nth-child(2):hover {
+    cursor: url("./images/wand-middle.png") 110 15, auto;
+}
+
+.card:nth-child(3):hover {
+    cursor: url("./images/wand-right.png") 110 15, auto;
+}
+.card-container:hover .card:not(:hover) {
+    opacity: 0.61;
+}
+.page-section {
+    display: none !important;
+}
+
+.page-section.active {
+    display: block !important;
+}
+
+/* Calendar Styling */
+
+.calendar-container {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 15px;
+    max-width: 600px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.calendar-header button {
+    background-color: #E8D1CF;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.calendar-days,
+.calendar-dates {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    text-align: center;
+}
+
+.calendar-days div {
+    font-weight: bold;
+    color: #806B5B;
+}
+
+.calendar-dates div {
+    padding: 12px 5px;
+    border-radius: 8px;
+    background-color: #F8F5F0;
+    cursor: pointer;
+}
+
+.calendar-dates div:hover {
+    background-color: #E8D1CF;
+}
+
+#selectedDate {
+    margin-top: 20px;
+    color: #806B5B;
+}
+#taskList .completed {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+#taskList li {
+    cursor: pointer;
+}
+.task-progress {
+    margin-top: 15px;
+}
+
+#progressText {
+    font-size: 14px;
+    color: #795548;
+    margin-bottom: 8px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background-color: #ead8ce;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progressFill {
+    width: 0%;
+    height: 100%;
+    background-color: #d99aab;
+    border-radius: 20px;
+}
+#taskDate {
+    background-color: #f3e8d8;
+    color: #795548;
+    border: 1px solid #e9bfc5;
+    border-radius: 10px;
+    padding: 10px;
+    font-family: inherit;
+}
+.delete-btn {
+    background-color: #f3e8d8;
+    color: #795548;
+    border: 1px solid #e9bfc5;
+    border-radius: 8px;
+    padding: 5px 12px;
+    margin-left: 8px;
+    font-family: inherit;
+    cursor: pointer;
+}
+/* Monthly Goals Styling */
+
+.monthly-goals {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 20px;
+    max-width: 600px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.monthly-goals h3 {
+    color: #795548;
+    margin-bottom: 15px;
+}
+
+.goal-input-container {
+    display: flex;
+    gap: 10px;
+}
+
+#goalInput {
+    flex: 1;
+    min-width: 0;
+    background-color: #F8F5F0;
+    color: #795548;
+    border: 1px solid #e9bfc5;
+    border-radius: 10px;
+    padding: 10px;
+    font-family: inherit;
+}
+
+#addGoalBtn {
+    background-color: #E8D1CF;
+    color: #795548;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 15px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+#addGoalBtn:hover {
+    background-color: #d99aab;
+}
+/* Monthly Progress Styling */
+
+.monthly-progress {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 20px;
+    max-width: 600px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.monthly-progress h3 {
+    color: #795548;
+    margin-bottom: 10px;
+}
+
+#monthlyProgressText {
+    font-size: 14px;
+    color: #795548;
+    margin-bottom: 8px;
+}
+
+.monthly-progress-bar {
+    width: 100%;
+    height: 10px;
+    background-color: #ead8ce;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#monthlyProgressFill {
+    width: 0%;
+    height: 100%;
+    background-color: #d99aab;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+/* Monthly Task Overview Styling */
+
+.monthly-task-overview {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 20px;
+    max-width: 600px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.completed-tasks,
+.pending-tasks {
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.completed-tasks {
+    background-color: #F8F5F0;
+    margin-bottom: 15px;
+}
+
+.pending-tasks {
+    background-color: #E8D1CF;
+}
+
+.completed-tasks h3,
+.pending-tasks h3 {
+    color: #795548;
+    margin-bottom: 10px;
+}
+
+#monthlyCompletedList,
+#monthlyPendingList {
+    padding-left: 20px;
+    color: #795548;
+}
+
+#monthlyCompletedList li,
+#monthlyPendingList li {
+    margin-bottom: 8px;
+}
+#goalList .completed {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+#goalList .completed {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+@media (max-width: 768px) {
+
+    .card-container {
+        grid-template-columns: 1fr;
+    }
+
+    .main-content {
+        padding: 15px;
+        min-width: 0;
+    }
+
+    .main-content h1 {
+        font-size: 26px;
+    }
+
+    .sidebar {
+        min-height: auto;
+        padding: 15px;
+    }
+
+}

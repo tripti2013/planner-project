@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Roadmap App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>My Planner</h2>
+
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#goals">Monthly Goals</a>
+            <a href="#calendar">Calendar</a>
+            <a href="#reminders">Reminders</a>
+            <a href="#review">Monthly Review</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+       <section class="dashboard page-section active" id="dashboard">
+        <header>
+             <h1>Welcome to Your Planner!</h1>
+             <p>Plan your days, achieve your goals.</p>
+        </header>
+
+    <h2>My Dashboard</h2>
+    <p>Your productivity journey starts here.</p>
+
+    <div class="card-container">
+
+        
+<div class="card">
+    <h3>Today's Tasks</h3>
+    <p>Manage your daily tasks here.</p>
+
+    <div class="task-input">
+
+    <input type="date" id="taskDate">
+
+    <input type="text" id="taskInput" placeholder="Enter a new task...">
+
+    <button id="addTaskBtn">Add Task</button>
+
+</div>
+    <ul id="taskList"></ul>
+    <div class="task-progress">
+    <p id="progressText">Progress: 0%</p>
+
+    <div class="progress-bar">
+        <div id="progressFill"></div>
+    </div>
+</div>
+</div>
+
+
+        <div class="card">
+            <h3>Monthly Goals</h3>
+            <p>Track your monthly goals here.</p>
+        </div>
+
+        <div class="card">
+            <h3>Reminders</h3>
+            <p>Keep track of important reminders.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Monthly Goals Section -->
+<section class="goals-section page-section" id="goals" hidden>
+
+    <h2>My Monthly Goals  🌻</h2>
+    <p>Set your goals and track your progress.</p>
+
+</section>
+
+<!-- Calendar Section -->
+<section class="calendar-section page-section" id="calendar" hidden>
+
+    <h2>My Calendar 🎀</h2>
+    <p>Plan your days and never miss a deadline.</p>
+
+    <div class="calendar-container">
+
+        <div class="calendar-header">
+
+            <button id="prevMonth">❮</button>
+
+            <h3 id="monthYear"></h3>
+
+            <button id="nextMonth">❯</button>
+
+        </div>
+
+        <div class="calendar-days">
+            <div>Sun</div>
+            <div>Mon</div>
+            <div>Tue</div>
+            <div>Wed</div>
+            <div>Thu</div>
+            <div>Fri</div>
+            <div>Sat</div>
+        </div>
+
+        <div class="calendar-dates" id="calendarDates">
+        </div>
+
+    </div>
+
+    <p id="selectedDate">Select a date ♡</p>
+    <!-- Monthly Goals -->
+    <div class="monthly-goals">
+
+        <h3>Monthly Goals 🎯</h3>
+
+         <div class="goal-input-container">
+
+             <input type="text" id="goalInput"
+                 placeholder="Enter your monthly goal">
+
+            <input type="date" id="goalDate">
+            
+            <button id="addGoalBtn">Add Goal</button>
+
+         </div>
+
+        <ul id="goalList"></ul>
+
+    </div>
+    <!-- Monthly Progress -->
+    <div class="monthly-progress">
+
+        <h3>Monthly Progress</h3>
+
+        <p id="monthlyProgressText">0% Completed</p>
+
+        <div class="monthly-progress-bar">
+            <div id="monthlyProgressFill"></div>
+        </div>
+
+    </div>
+    <!-- Monthly Task Overview -->
+    <div class="monthly-task-overview">
+
+        <div class="completed-tasks">
+            <h3>Completed Tasks ♡</h3>
+            <ul id="monthlyCompletedList"></ul>
+        </div>
+
+        <div class="pending-tasks">
+            <h3>Pending Tasks</h3>
+             <ul id="monthlyPendingList"></ul>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Reminders Section -->
+<section class="reminders-section page-section" id="reminders" hidden>
+    <h2>My Reminders 🤍</h2>
+
+    <button id="enableNotifications">
+        Enable Notifications
+    </button>
+
+    <input type="text" id="reminderInput"
+       placeholder="Enter reminder">
+
+    <input type="datetime-local" id="reminderTime">
+
+    <button id="addReminderBtn">Add Reminder</button>
+
+    <ul id="reminderList"></ul>
+</section>
+
+<!-- Monthly Review Section -->
+<section class="review-section page-section" id="review" hidden>
+    <h2>My Monthly Review 🌷</h2>
+    <p>Review your monthly progress here.</p>
+</section>
+
+
+    </main>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
